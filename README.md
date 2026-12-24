@@ -1,5 +1,14 @@
-# Eco-Play 
-Esse é o lado de IOT do projeto Eco-Play, esse é o lado do projeto em que contabiliza as tampinhas, exibe no placar e ao mesmo tempo salva no banco de dados!
+# Eco-Play
+
+**English summary:** Eco-Play is a basketball game that collects plastic bottle caps, made as a final course project. This repository has the Arduino sketch of the machine. A sensor detects each cap that goes through the hoop, the sketch adds one to the counter, and an LED display shows the total. The counter lives in the Arduino's memory: it goes back to zero when the board restarts or when it reaches 10,000 caps. The sketch has no network code. The website and the API, which stores counts received by MQTT, are in [EcoPlay-Web](https://github.com/victor-lis-bronzo/EcoPlay-Web). The rest of this page is in Portuguese.
+
+![The machine: a cardboard ramp with a small basketball hoop and a display that shows the number of caps](https://github.com/user-attachments/assets/596fe6e2-0a10-4436-b61d-029d15983568)
+
+## Sobre
+
+Este é o lado de IoT do projeto Eco-Play: o código do Arduino que conta as tampinhas e mostra o total no placar.
+
+A contagem fica só na memória do Arduino: volta a zero quando a placa reinicia ou quando chega à meta de 10.000 tampinhas. Este código não se conecta à internet e não salva no banco de dados.
 
 <br>
 
@@ -44,7 +53,6 @@ void initDisplay(){
 void setPlacar(int meta, int alcancado) {
   Display.setTextEffect(1, PA_SCROLL_LEFT, PA_SCROLL_LEFT);
   Display.setTextAlignment(PA_LEFT);
-  Serial.println("Tampas"+String(alcancado));
   Display.print("Tampas"+String(alcancado));
 }
 ```
@@ -77,7 +85,6 @@ int alcancado = 0;
 void increment(){
   if(hasMoviment()){
     alcancado++;    
-    Serial.println("https://ecoplay-landingpage.vercel.app/api/tampinha");
     verifyGoal();
     delay(100);
   }  
@@ -101,7 +108,7 @@ void setup() {
 }
 
 void loop() {
-  setPlacar(meta, alcancado);  
+  setPlacar(meta, alcancado);
   increment();
 }
 ```
@@ -118,7 +125,7 @@ void loop() {
 <br>
 
 # Relacionados
-- [Veja aqui o lado web do projeto](https://github.com/Victor-Lis/EcoPlay-LandingPage)
+- [EcoPlay-Web: site, painel e API do projeto](https://github.com/victor-lis-bronzo/EcoPlay-Web)
 
 <br>
 
